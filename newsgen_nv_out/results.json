@@ -1,0 +1,111 @@
+{
+  "env": {
+    "device": "cpu",
+    "cpu_threads": 10,
+    "torch": "2.14.0+cpu",
+    "cuda": null,
+    "transformers": "5.24.1",
+    "bf16_native": false
+  },
+  "config": {
+    "model_name": "Qwen/Qwen3-0.6B",
+    "data_file": "News_Category_Dataset_v3.json",
+    "n_train": 16,
+    "n_val": 8,
+    "n_test": 8,
+    "max_len": 256,
+    "min_desc_words": 8,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "epochs": 1,
+    "lr": 0.0002,
+    "effective_batch": 32,
+    "grad_ckpt": false,
+    "eval_steps": 4,
+    "max_new_tokens": 32,
+    "repetition_penalty": 1.1,
+    "seed": 42,
+    "out_dir": "newsgen_nv_out"
+  },
+  "per_device_bs": 4,
+  "grad_accum": 1,
+  "precision": "fp32",
+  "params": {
+    "trainable": 10092544,
+    "total": 606142464,
+    "trainable_pct": 1.665044869715645
+  },
+  "data": {
+    "train": 16,
+    "val": 8,
+    "test": 8
+  },
+  "training": {
+    "seconds": 40.901607036590576,
+    "tokens_per_s": 22.566350490196736,
+    "samples_per_s": 0.3911826737195534,
+    "peak_vram_gb": 0.0,
+    "mean_gpu_util_pct": null,
+    "mean_power_w": null
+  },
+  "perplexity": {
+    "base": 68.55888979034721,
+    "fine_tuned": 55.36243159545373
+  },
+  "generation": {
+    "base": {
+      "rouge1": 0.13232318638049534,
+      "rouge2": 0.020167371220937137,
+      "rougeL": 0.10526318063831908,
+      "distinct_1": 0.6132075471698113,
+      "distinct_2": 0.9411764705882353,
+      "repetition_4gram": 0.0,
+      "avg_words": 26.5,
+      "ref_avg_words": 24.25,
+      "empty_rate": 0.0
+    },
+    "fine_tuned": {
+      "rouge1": 0.12968998130087753,
+      "rouge2": 0.010789014821272886,
+      "rougeL": 0.08640630508005676,
+      "distinct_1": 0.6438356164383562,
+      "distinct_2": 0.966824644549763,
+      "repetition_4gram": 0.0,
+      "avg_words": 27.375,
+      "ref_avg_words": 24.25,
+      "empty_rate": 0.0
+    }
+  },
+  "benchmark": [
+    {
+      "config": "LoRA (unmerged)",
+      "batch": 1,
+      "latency_s": 4.4599056000006385,
+      "tokens_per_s": 3.587519879344018,
+      "peak_vram_gb": 0.0
+    },
+    {
+      "config": "LoRA (unmerged)",
+      "batch": 4,
+      "latency_s": 6.057640700018965,
+      "tokens_per_s": 10.565169373581307,
+      "peak_vram_gb": 0.0
+    },
+    {
+      "config": "merged",
+      "batch": 1,
+      "latency_s": 3.2898637000180315,
+      "tokens_per_s": 4.863423369154262,
+      "peak_vram_gb": 0.0
+    },
+    {
+      "config": "merged",
+      "batch": 4,
+      "latency_s": 5.247401999979047,
+      "tokens_per_s": 12.196511721468177,
+      "peak_vram_gb": 0.0
+    }
+  ],
+  "merge_agreement_50": 1.0
+}

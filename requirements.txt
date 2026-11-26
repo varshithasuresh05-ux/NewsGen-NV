@@ -1,0 +1,12 @@
+transformers>=4.51
+datasets
+accelerate
+peft
+rouge-score
+nvidia-ml-py
+matplotlib
+gradio
+pandas
+numpy
+torch
+packaging

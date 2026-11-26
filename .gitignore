@@ -1,0 +1,17 @@
+# Large dataset & model checkpoints (exceed GitHub file size limits)
+News_Category_Dataset_v3.json
+*.safetensors
+*.bin
+*.pt
+*.pth
+newsgen_nv_out/adapter/
+newsgen_nv_out/checkpoints/
+newsgen_nv_out/merged/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.gradio/
+.env
+*.log
